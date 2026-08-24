@@ -1,0 +1,99 @@
+subreddits:
+  # weight feeds the visibility axis (0.0–1.0)
+  bikewrench: 1.0
+  MTB: 0.9
+  mountainbiking: 0.9
+  ebikes: 0.9
+  Bicycling: 0.6
+  whichbike: 0.6
+  Justridingalong: 0.4
+  gravelcycling: 0.5
+  xbiking: 0.4
+  FixedGearBicycle: 0.3
+  bikepacking: 0.4
+
+intent_phrases:
+  - "will this fit"
+  - "will it fit"
+  - "is this compatible"
+  - "compatible with"
+  - "does this work with"
+  - "same standard"
+  - "do I need"
+  - "what fits"
+  - "can I use"
+  - "can I run"
+  - "replace my"
+  - "upgrade from"
+  - "upgrade my"
+
+part_terms:
+  drivetrain:
+    - cassette
+    - freehub
+    - microspline
+    - " xd "
+    - " hg "
+    - hyperglide
+    - derailleur
+    - bottom bracket
+    - crankset
+    - crank arm
+    - chainring
+    - 11-speed
+    - 12-speed
+    - 11 speed
+    - 12 speed
+    - drivetrain
+  brakes:
+    - rotor
+    - caliper
+    - brake mount
+    - flat mount
+    - post mount
+    - brake pad
+    - centerlock
+    - center lock
+    - 6-bolt
+    - 6 bolt
+  wheels_axles:
+    - thru axle
+    - thru-axle
+    - quick release
+    - boost spacing
+    - superboost
+    - hub spacing
+    - "142mm"
+    - "148mm"
+    - "157mm"
+    - rim width
+    - tire width
+    - tire clearance
+    - tubeless
+    - freehub body
+  cockpit_fit:
+    - stem
+    - steerer
+    - headset
+    - seatpost diameter
+    - seatpost size
+    - dropper post
+    - handlebar diameter
+
+# mating-interface terms score highest on the "answerable" axis
+tier1_categories:
+  - drivetrain
+  - brakes
+  - wheels_axles
+
+search:
+  time_filter: month        # for subreddit.search()
+  posts_per_query: 25
+  new_sweep_limit: 100      # per-subreddit sweep of /new, matched locally
+
+filters:
+  max_age_days: 21
+  well_answered_comments: 20   # drop above this many comments
+  borderline_low: 35           # score below this -> dropped
+  keep_threshold: 55           # score at/above this -> main queue; between -> borderline
+  max_drafts: 10               # cap Claude draft generation per run (--drafts)
